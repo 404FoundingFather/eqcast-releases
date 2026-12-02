@@ -53,7 +53,7 @@ Press **Detect...** and pick the folder that holds your EverQuest folders (for e
 Press **Add**, type the **Account name** exactly as you log in with it, type the **Password**, then press **Save**. Repeat for each account. Passwords are stored as plain text on your own computer; see [4.3](#43-accounts) before you decide.
 
 **3. Groups tab: say who's playing.**
-Press **Add** under the group list and give the group a name. Then press **Add** under the character list for each character and set its **Character** name, **Client** and **Account**. The character at the top of the list is your **main**, the one you'll play. Use **Move up** and **Move down** to order the rest.
+Press **Add** under the group list and give the group a name. Then press **Add** under the character list for each character and set its **Character** name, **Client** and **Account**. The character at the top of the list is your **main**, the one you'll play. Use **Move up** and **Move down** to order the rest. (A character can also keep a slot of its own; see [4.2](#42-groups).)
 
 **4. Launch tab: go.**
 Pick your group, leave the layout at `main-2x2-and-five`, and press **Launch**. Then **keep your hands off the keyboard and mouse** while eqcast starts the clients one by one, places them, types the passwords and presses QUICK CONNECT. A six-client launch takes about half a minute. Pick each character and enter the world yourself.
@@ -71,13 +71,13 @@ The Groups and Clients tabs save by themselves when you launch or close the laun
 The tab the window opens on.
 
 - **Group** and **Layout** pick what to start. The drawing shows each character's name in its slot, and the plan box beside it updates with any warnings as you change either one.
-- The slot table lists each character with an **Account** drop-down and a small dot. You can pick a different account for one launch without editing the group; the choice isn't saved and is forgotten when you switch groups or restart the launcher. The dot is green while the client eqcast started for that slot is still running, grey otherwise (hover it for the detail).
+- The slot table lists each character with a **Slot** drop-down, an **Account** drop-down and a small dot. You can pick a different slot or account for one launch without editing the group; the choice isn't saved and is forgotten when you switch groups or restart the launcher. `(auto)` means the lowest slot nobody else took. If a slot doesn't fit the layout, or two characters want the same one, the plan box says so and Launch stays off until you fix it. The dot is green while the client eqcast started for that character is still running, grey otherwise (hover it for the detail). A running character stays in the slot it runs in: its Slot drop-down is greyed out, and nobody else can be put there until it is closed.
 - **Launch** starts the group, or rather the part of it that isn't running: slots whose dot is green are skipped, so after a crash you can simply press Launch again and only the missing client starts, password typed and all. If everything is running, Launch does nothing and the log says so. It never starts a second copy of a client. **Cancel** stops after the current step; clients already started keep running.
 - **Login all** presses LOGIN and **Quick connect all** presses QUICK CONNECT, on every client whose password eqcast typed. It uses real mouse clicks, one client at a time, so keep your hands off the mouse. A client is never clicked twice; if one didn't take, press the button again and only that one is tried.
 - **Auto** is ticked at every start. With it on, eqcast presses QUICK CONNECT for you as soon as the launch finishes.
 - **Each window is named after its character**, `EverQuest - Obiwanna`, so Task Manager and Alt+Tab tell the clients apart. Handy when one has to be force-closed: find it by name under `eqgame.exe`.
 - **Switch a character OFF.** Click a character's slot in the drawing (anywhere but the little arrow button) and eqcast stops relaying anything to that client: no keymap keys, no broadcast, no mouse. The slot goes dim and says `(OFF)`. Use it when one character has to be somewhere else while the others fight. Click the slot again to turn it back on. The switch sticks to that slot until you click it, even across a relaunch or a restart of the launcher. If you click into an OFF client and play it yourself, its keys still go to the others.
-- **Relaunch one client.** Each slot in the drawing has a small circular-arrow button in its top-right corner. If a client crashed or you closed it, press that button. It starts just that character again, in its own slot, at the login screen with the account name filled in. You type the password and log in. While that slot's dot is green the button does nothing (the log says the client is still running): close the client first.
+- **Relaunch one client.** Each slot in the drawing has a small circular-arrow button in its top-right corner. If a client crashed or you closed it, press that button. It starts just the character drawn in that slot again, in that slot, at the login screen with the account name filled in. You type the password and log in. While that slot's dot is green the button does nothing (the log says the client is still running): close the client first.
 - The log underneath narrates the launch. The status line at the bottom of the window shows what the controller is doing.
 
 eqcast remembers the clients it started, even across a restart of the launcher: open it again while they run and their dots are green right away, and Launch fills in only what is missing. It only knows clients it started itself, though. One you started by hand is invisible to it, and Launch would start another for that slot.
@@ -93,9 +93,16 @@ A group is the set of characters you launch together: one to six of them.
 | **Character** | A label for you. eqcast never picks a character on the character-select screen. |
 | **Client** | Which EverQuest folder starts this character. |
 | **Account** | `(no login)` or one of your saved accounts. Only accounts you've saved on the Accounts tab show up here. A character with no account still starts; you type everything yourself. |
+| **Slot** | `(auto)` or `1` to `6`: the slot of the layout this character always takes. The list's Slot column shows it, or `auto`. |
 | **Extra arguments** | Optional, added to the command line last. `{character}` and `{account}` are replaced. |
 
-The first character in the list is marked `1 (main)` and takes slot 1, the big window of a layout. The rest are followers, in list order. One EverQuest account can't normally be logged in twice at once, so give each character its own account; the Launch tab warns you if two slots share one.
+Characters on `(auto)` fill the free slots in list order, so with no slots set the first character takes slot 1, the big window of a layout, and the rest follow in list order. Give a character a slot when it should always sit in the same place: for example, if you sometimes play only four of your six, set their slots and they keep the places they have in the full group, with the others left empty (slot 1 can be empty too). Two characters can't have the same slot, and a slot the chosen layout doesn't have is an error on the Launch tab.
+
+**Copy** (below the group list, between Add and Remove) makes a copy of the selected group, keymap and characters included, right below it, named with the next number: `Raid` becomes `Raid2`. Handy for a variant of a group.
+
+**While a group's clients are running** you can't reorder its characters, change their slots, add or remove characters, or rename or remove the group: those controls are greyed out and a note says why until the clients are closed. Clients, accounts, arguments and the keymap can still be changed.
+
+One EverQuest account can't normally be logged in twice at once, so give each character its own account; the Launch tab warns you if two slots share one.
 
 ### 4.3 Accounts
 
@@ -182,7 +189,7 @@ The main is simply the client you're using. Click into a different window and th
 
 ### Click to swap
 
-With the big-main layouts, a left click on a small follower window swaps it into the main slot, and the old main moves into the slot it left. Everyone else stays put. The click itself never reaches the game. If the character in the main slot logs out, the slot is simply empty: click the main character's small window to bring it back, or another follower to put that one in. This only works on layouts whose slots differ in size; on the equal-tile layouts there's nothing to swap into.
+With the big-main layouts, a left click on a small follower window swaps it into the main slot, and the old main moves into the slot it left. Everyone else stays put. The click itself never reaches the game. If the character in the main slot logs out, the slot is simply empty: click the main character's small window to bring it back, or another follower to put that one in. That holds when the main character itself camps out, or when you launched a group with slot 1 left empty: click any small window and it moves into the main slot, and the slot it left stays empty. This only works on layouts whose slots differ in size; on the equal-tile layouts there's nothing to swap into.
 
 **Switching works the same way.** Bring a client to the front with Alt+Tab, Win+Tab or a click on the taskbar, a taskbar thumbnail or a Task View tile and it is swapped into the main slot just as if you had clicked its window; the old main moves into the slot it left. Switching to the client that is already the main swaps nothing, and Alt+Tab still cycles in Windows' usual most-recently-used order, so when you came from the main, one more Alt+Tab takes you back to it. Only a switch you make yourself counts: a swap needs Alt+Tab, Win+Tab or one of those clicks in the last second. A click anywhere else (a browser, the desktop, a File Explorer window) doesn't count, and neither do the clicks the launcher makes, so the clients getting the focus while the launcher logs them in don't swap by themselves. It is the same setting as clicking ("Swap windows by clicking a small one"). Win+number taskbar shortcuts don't swap.
 
@@ -198,7 +205,7 @@ With the big-main layouts, a left click on a small follower window swaps it into
 
 ## 6. Layouts
 
-A layout is a grid of slots on a monitor. Slot 1 belongs to the first character of the group. eqcast ships eight:
+A layout is a grid of slots on a monitor. Slot 1 belongs to the first character of the group, unless your characters have slots of their own (see [4.2](#42-groups)). eqcast ships eight:
 
 | Layout | Shape |
 |---|---|
@@ -226,8 +233,9 @@ Everything is in `%USERPROFILE%\.eqcast` unless noted.
 | `layouts.json` | Your layouts (edited by hand). |
 | `controller-settings.json` | The Settings tab's hotkeys, lights and behaviour. |
 | `active-keymap.json` | The keymap of the last launched group, read by the controller. Rewritten when you save the Keymaps tab or change that group's keymap. |
-| `clients.json` | The clients eqcast started (which slot, which process) and the slots you switched OFF, so the Launch tab is right after a restart. No passwords. |
+| `clients.json` | The clients eqcast started (which slot, which character, which process) and the slots you switched OFF, so the Launch tab is right after a restart. No passwords. |
 | `muted-clients.json` | The clients that are switched OFF, for the controller. Rewritten whenever you click a slot. |
+| `main-slot.json` | Where the layout's main window is, for the controller, so it can swap a client into it even when nobody sits there. Rewritten at every launch and relaunch. |
 | `controller.log` | What the controller is doing. The first place to look when mirroring misbehaves. |
 | `eqclient.ini.eqcast.bak` | A one-time backup next to each EverQuest `eqclient.ini` that eqcast changed. |
 

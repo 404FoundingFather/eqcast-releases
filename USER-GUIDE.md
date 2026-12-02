@@ -53,7 +53,7 @@ Press **Detect...** and pick the folder that holds your EverQuest folders (for e
 Press **Add**, type the **Account name** exactly as you log in with it, type the **Password**, then press **Save**. Repeat for each account. Passwords are stored as plain text on your own computer; see [4.3](#43-accounts) before you decide.
 
 **3. Groups tab: say who's playing.**
-Press **Add** under the group list and give the group a name. Then press **Add** under the character list for each character and set its **Character** name, **Client** and **Account**. The character at the top of the list is your **main**, the one you'll play. Use **Move up** and **Move down** to order the rest. (A character can also keep a slot of its own; see [4.2](#42-groups).)
+Press **Add** under the group list and give the group a name. Then press **Add** under the character list for each character and set its **Character** name, **Client** and **Account**. With every character left on **Slot** `(auto)` (the default), the character at the top of the list takes slot 1 and is your **main**, the one you'll play; use **Move up** and **Move down** to order the rest. (A character can also keep a slot of its own; see [4.2](#42-groups).)
 
 **4. Launch tab: go.**
 Pick your group, leave the layout at `main-2x2-and-five`, and press **Launch**. Then **keep your hands off the keyboard and mouse** while eqcast starts the clients one by one, places them, types the passwords and presses QUICK CONNECT. A six-client launch takes about half a minute. Pick each character and enter the world yourself.
